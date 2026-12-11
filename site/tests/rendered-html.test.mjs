@@ -528,6 +528,12 @@ test("matches the concise author sync records, shared languages, and founder ord
     ru: "Киевский национальный лингвистический университет",
     ja: "キーウ国立言語大学",
   };
+  const glenbotalDetails = {
+    en: ["November 2019 — August 2021", "Contract · United Kingdom · Remote", "alternative to the official paid extension"],
+    uk: ["Листопад 2019 — серпень 2021", "Контракт · Велика Британія · Віддалено", "альтернативу офіційному платному розширенню"],
+    ru: ["Ноябрь 2019 — август 2021", "Контракт · Великобритания · Удалённо", "альтернативу официальному платному расширению"],
+    ja: ["2019年11月〜2021年8月", "契約 · 英国 · リモート", "公式の有料拡張機能の代替"],
+  };
   for (const { locale, prefix } of editions) {
     const authors = (await text(`${prefix}/authors/`)).split("<main")[1].split("</main>")[0];
     assert.ok(authors.indexOf("/authors/oksana-dubinetska/") < authors.indexOf("/authors/sam-starling/"));
@@ -543,8 +549,13 @@ test("matches the concise author sync records, shared languages, and founder ord
         assert.ok(heading.endsWith("Founder"), heading);
       }
     }
-    for (const name of ["ZIPY HOLDINGS LTD.", "Scuba Space", "uCoz / uKit", "Technical Help Desk Specialist", "Engineering Mentor / Co-Founder"]) {
+    for (const name of ["Glenbotal — Junior Full-Stack Web Engineer — WordPress", "Scuba Space", "uCoz / uKit", "Technical Help Desk Specialist", "Engineering Mentor / Co-Founder"]) {
       assert.ok(sam.includes(name), `${prefix} missing Sam experience ${name}`);
+    }
+    assert.doesNotMatch(sam, /ZIPY|Glenbotal\s+LTD/i);
+    assert.ok(sam.includes('href="https://glenbotal.co.uk/"'));
+    for (const detail of glenbotalDetails[locale]) {
+      assert.ok(sam.includes(detail), `${prefix} missing Glenbotal detail ${detail}`);
     }
     for (const name of ["HOSTiQ", "IRONCREED Request Log", "Web Academy", "content.ua", educationNames[locale], "Kyiv School of Journalism", "DNS", "cPanel"]) {
       assert.ok(oksana.includes(name), `${prefix} missing Oksana source fact ${name}`);
