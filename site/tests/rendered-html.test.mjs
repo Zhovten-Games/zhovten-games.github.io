@@ -220,7 +220,7 @@ test("publishes all registered items in every locale sitemap", async () => {
 
   const index = await text("/sitemap.xml", "application/xml");
   for (const edition of editions) {
-    assert.ok(index.includes(`https://zhovten.games/sitemaps/${edition.locale}.xml`));
+    assert.ok(index.includes(`<loc>https://zhovten.games/sitemaps/${edition.locale}.xml</loc><lastmod>2026-12-28</lastmod>`));
     const sitemap = await text(`/sitemaps/${edition.locale}.xml`, "application/xml");
     const urls = [...sitemap.matchAll(/<url>/g)];
     assert.equal(urls.length, 48, `${edition.locale} sitemap URL count`);

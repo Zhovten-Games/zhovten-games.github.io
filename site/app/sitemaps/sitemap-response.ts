@@ -32,7 +32,7 @@ export function localeSitemap(locale: Locale) {
     ...Object.fromEntries(
       content.posts.map((post) => ["/blog/" + post.slug + "/", post.modifiedDate ?? post.date]),
     ),
-    "/": "2026-10-31",
+    "/": "2026-12-28",
     "/blog/": "2026-10-31",
     "/authors/": "2026-12-28",
     "/authors/sam-starling/": "2026-12-28",

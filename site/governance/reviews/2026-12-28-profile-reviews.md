@@ -31,3 +31,14 @@ republication are outside this approval.
 - Existing policy and Constitution pins are unchanged. Implementation
   changes require the full test, typecheck and lint gates; WARDEN is N/A.
   The candidate regulation inventory update does not constitute ratification.
+
+## Follow-up patch v0.5.1
+
+The v0.5.0 deployment succeeded and all 52 affected live routes returned the
+expected canonical URLs, build identity and recommendation/project associations
+across the four editions. Update the sitemap index and home lastmod values to
+2026-12-28 to reflect the new navigation and catalogue/review routes; verify the
+index date in the rendered suite. No editorial content changes after v0.5.0.
+Dependency resolutions and runtime configuration are identical to the previous
+release: the existing 2026-09-28 dependency review remains applicable, including
+its recorded unresolved development-tool findings. WARDEN is N/A.
