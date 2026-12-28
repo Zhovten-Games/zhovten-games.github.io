@@ -6,7 +6,7 @@ function localizedHref(href: string, locale: Locale): string {
     return href;
   }
 
-  if (/^\/(blog|projects|authors|about|contact|governance)(\/|$)/.test(href)) {
+  if (/^\/(blog|projects|reviews|authors|about|contact|governance)(\/|$)/.test(href)) {
     return "/" + locale + href;
   }
 

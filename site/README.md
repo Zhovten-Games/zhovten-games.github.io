@@ -2,7 +2,7 @@
 
 Public studio site and multilingual publication archive for Zhovten Games.
 
-Current release line: `v0.4.8`.
+Current release line: `v0.5.0`.
 
 The author directory follows the reviewed Master-CV projections and lists
 Oksana first. Public policies cover AI use, licensing, privacy, and terms in
@@ -28,6 +28,7 @@ complete English, Ukrainian, Russian, and Japanese editions.
 - Japanese: `/ja/`
 - sitemap index: `/sitemap.xml`
 - locale maps: `/sitemaps/{en|uk|ru|ja}.xml`
+- recommendations: `/{locale}/reviews/` and `/{locale}/reviews/{review-id}/`
 - governance hub: `/{locale}/governance/`
 - public policies: `/{locale}/governance/{ai-policy,licensing,privacy-policy,terms-of-use}/`
 
@@ -37,12 +38,20 @@ authorship, and external-reference identity across all four locales.
 
 ## Content inventory
 
-The archive contains 16 publications, 10 project records, and 2 author records.
+The archive contains 16 publications, 13 project records, 2 author records, and 5 professional recommendations.
 The two recovered external wrappers preserve the Canon Horror DOI corpus and
 Oksana Dubinetska's Inrium article. The temporary January postponement notice is
 kept in the source history and deliberately excluded from the public archive.
-The recovered “Unannounced External Studio Project” remains unpublished because
-its source is an explicit draft with unresolved attribution and no public URL.
+The previously unnamed external project is published under the public-safe title
+Untitled Science-Fiction Comic Project; its confidential name and URL remain
+withheld. QUOKKA / ADDUCATES retains its NDA-limited contract record. These two
+records may be absent from other CV and profile projections.
+
+Project cards always come from the shared catalogue. Joint project descriptions
+synthesize both founders’ current Master CV and LinkedIn records, with explicit
+role attribution and public-safe scope. Personal recommendations have a shared
+source entity, source dates, original English text, explicitly marked translations,
+and linked project cards only where relevant. Reviews may cover non-game work.
 The decision and all publication dates are recorded in
 `governance/content-publication-register.json`.
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "registryId": "zg-site-register-publications-001",
-  "revision": "2026-11-28",
+  "revision": "2026-12-28",
   "canonicalEditorialLocale": "en",
   "publishedLocales": [
     "en",
@@ -223,7 +223,10 @@
       "mcf-27-the-riddle-of-mrs-bishop",
       "mcf-28-house-that-love-built",
       "untitled-science-fiction-comic",
-      "quokka-consulting"
+      "quokka-consulting",
+      "ttrpg-game-master",
+      "whispers-of-ash-and-fern",
+      "unae"
     ],
     "excluded": [],
     "resolved": [
@@ -238,6 +241,21 @@
         "slug": "quokka-consulting",
         "decision": "publish-completed-contract-case",
         "reason": "Explicit editor instruction and the approved QUOKKA / ADDUCATES editorial narrative establish a completed short-term contract by Oksana Dubinetska in spring 2026. Publish generalized game/product work under NDA; do not infer a specific role, exact dates, or deliverables."
+      },
+      {
+        "slug": "ttrpg-game-master",
+        "decision": "publish-gaming-practice",
+        "reason": "Current Oksana Master CV / LinkedIn Game Master activity; ongoing design and playtesting."
+      },
+      {
+        "slug": "whispers-of-ash-and-fern",
+        "decision": "publish-one-external-project",
+        "reason": "Current Sam Master CV / LinkedIn; preserve consulting and subsequent Unity engineering roles and credit Elaris Studio Games."
+      },
+      {
+        "slug": "unae",
+        "decision": "publish-game-tool",
+        "reason": "Current Sam Master CV / LinkedIn; public-safe description only, no private repository links."
       }
     ]
   },
@@ -270,5 +288,88 @@
         "after": "2026-05-05"
       }
     ]
+  },
+  "reviewDecisions": {
+    "published": [
+      {
+        "slug": "anna-maslenko-linkedin-oksana-2026-12-13",
+        "reviewer": "Anna Maslenko",
+        "recipient": "oksana-dubinetska",
+        "date": "2026-12-13",
+        "relationship": "manager",
+        "relatedProjects": [
+          "untitled-science-fiction-comic"
+        ],
+        "sourceUrl": "https://www.linkedin.com/in/oksanadubinetska/details/recommendations/",
+        "originalLanguage": "en",
+        "rating": null,
+        "publicationConsent": "Owner confirmed consent for zhovten.games on 2026-12-28",
+        "sourceEvidence": "Full LinkedIn screenshot supplied by owner, 2026-12-28"
+      },
+      {
+        "slug": "andriy-astakhov-linkedin-oksana-2026-12-11",
+        "reviewer": "Andriy Astakhov",
+        "recipient": "oksana-dubinetska",
+        "date": "2026-12-11",
+        "relationship": "manager",
+        "relatedProjects": [
+          "whispered-secrets-13-tying-the-knot",
+          "mcf-25-the-dalimar-legacy",
+          "mcf-26-a-crime-in-reflection",
+          "mcf-27-the-riddle-of-mrs-bishop",
+          "mcf-28-house-that-love-built"
+        ],
+        "sourceUrl": "https://www.linkedin.com/in/oksanadubinetska/details/recommendations/",
+        "originalLanguage": "en",
+        "rating": null,
+        "publicationConsent": "Owner confirmed consent for zhovten.games on 2026-12-28",
+        "sourceEvidence": "Full LinkedIn screenshot supplied by owner, 2026-12-28"
+      },
+      {
+        "slug": "bogdan-petrosiuk-linkedin-sam-2026-12-11",
+        "reviewer": "Bogdan Petrosiuk",
+        "recipient": "sam-starling",
+        "date": "2026-12-11",
+        "relationship": "client",
+        "relatedProjects": [],
+        "sourceUrl": "https://www.linkedin.com/in/pan-canon/details/recommendations/",
+        "originalLanguage": "en",
+        "rating": null,
+        "publicationConsent": "Owner confirmed consent for zhovten.games on 2026-12-28",
+        "sourceEvidence": "Full LinkedIn screenshot supplied by owner, 2026-12-28"
+      },
+      {
+        "slug": "bogdan-petrosiuk-linkedin-oksana-2026-12-11",
+        "reviewer": "Bogdan Petrosiuk",
+        "recipient": "oksana-dubinetska",
+        "date": "2026-12-11",
+        "relationship": "client",
+        "relatedProjects": [],
+        "sourceUrl": "https://www.linkedin.com/in/oksanadubinetska/details/recommendations/",
+        "originalLanguage": "en",
+        "rating": null,
+        "publicationConsent": "Owner confirmed consent for zhovten.games on 2026-12-28",
+        "sourceEvidence": "Full LinkedIn screenshot supplied by owner, 2026-12-28"
+      },
+      {
+        "slug": "illia-humeniuk-linkedin-2026",
+        "reviewer": "Illia Humeniuk",
+        "recipient": "sam-starling",
+        "date": "2026-07-15",
+        "relationship": "client",
+        "relatedProjects": [],
+        "sourceUrl": "https://www.linkedin.com/in/pan-canon/details/recommendations/",
+        "originalLanguage": "en",
+        "rating": null,
+        "publicationConsent": "Owner confirmed consent for zhovten.games on 2026-12-28",
+        "sourceEvidence": "Full LinkedIn screenshot supplied by owner, 2026-12-28"
+      }
+    ],
+    "translations": [
+      "uk",
+      "ru",
+      "ja"
+    ],
+    "note": "Personal recommendations. Original wording preserved; relationship, consent and source URL retained; translations labeled. Non-game contexts remain outside project catalogue."
   }
 }

@@ -1,3 +1,4 @@
+import { getReviews } from "../data/reviews";
 import { getContent } from "../site-content";
 import { localePath, SITE_ORIGIN } from "../site-page";
 import type { Locale } from "../site-types";
@@ -18,6 +19,8 @@ export function localeSitemap(locale: Locale) {
     ...content.posts.map((post) => "/blog/" + post.slug + "/"),
     "/projects/",
     ...content.projects.map((project) => "/projects/" + project.slug + "/"),
+    "/reviews/",
+    ...getReviews(locale).map((review) => "/reviews/" + review.slug + "/"),
     "/authors/",
     ...content.authors.map((author) => "/authors/" + author.slug + "/"),
     "/about/",
@@ -31,15 +34,17 @@ export function localeSitemap(locale: Locale) {
     ),
     "/": "2026-10-31",
     "/blog/": "2026-10-31",
-    "/authors/": "2026-09-28",
-    "/authors/sam-starling/": "2026-09-28",
-    "/authors/oksana-dubinetska/": "2026-10-05",
+    "/authors/": "2026-12-28",
+    "/authors/sam-starling/": "2026-12-28",
+    "/authors/oksana-dubinetska/": "2026-12-28",
+    "/reviews/": "2026-12-28",
+    ...Object.fromEntries(getReviews(locale).map((review) => ["/reviews/" + review.slug + "/", "2026-12-28"])),
     "/about/": "2026-09-28",
     "/governance/": POLICY_DATE,
     ...Object.fromEntries(policySlugs.map((slug) => ["/governance/" + slug + "/", POLICY_DATE])),
     "/contact/": "2026-09-13",
-    "/projects/interdead/": "2026-09-13",
-    "/projects/": "2026-10-05",
+    ...Object.fromEntries(content.projects.filter((project) => !["quokka-consulting", "untitled-science-fiction-comic"].includes(project.slug)).map((project) => ["/projects/" + project.slug + "/", "2026-12-28"])),
+    "/projects/": "2026-12-28",
     "/projects/quokka-consulting/": "2026-10-05",
   };
   const rows = paths

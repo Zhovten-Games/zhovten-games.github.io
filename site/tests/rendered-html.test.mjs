@@ -183,7 +183,7 @@ test("publishes founder histories, organization links, social networks, and the 
     assert.ok(sam.includes("https://github.com/pan-canon"));
     assert.ok(sam.includes("https://www.linkedin.com/in/pan-canon/"));
     assert.ok(sam.includes("https://orcid.org/0009-0009-2621-6372"));
-    assert.ok(sam.includes("Senior Full-Stack Web Engineer · Systems Designer"));
+    assert.ok(sam.includes("Software Engineer · Systems Designer · AI &amp; LLM Integration · DevOps"));
     assert.ok(!sam.includes('class="zg-profile__groups"'));
     const contact = await text(`${edition.prefix}/contact/`);
     assert.match(contact, /data-rich-content="true"[\s\S]*?href="https:\/\/www\.linkedin\.com\/company\/zhovten-games\/"/);
@@ -214,16 +214,16 @@ test("publishes all registered items in every locale sitemap", async () => {
   );
   assert.equal(register.publications.length, 16);
   assert.equal(register.exclusions.length, 1);
-  assert.equal(register.projectDecisions.published.length, 10);
+  assert.equal(register.projectDecisions.published.length, 13);
   assert.equal(register.projectDecisions.excluded.length, 0);
-  assert.equal(register.projectDecisions.resolved.length, 2);
+  assert.equal(register.projectDecisions.resolved.length, 5);
 
   const index = await text("/sitemap.xml", "application/xml");
   for (const edition of editions) {
     assert.ok(index.includes(`https://zhovten.games/sitemaps/${edition.locale}.xml`));
     const sitemap = await text(`/sitemaps/${edition.locale}.xml`, "application/xml");
     const urls = [...sitemap.matchAll(/<url>/g)];
-    assert.equal(urls.length, 39, `${edition.locale} sitemap URL count`);
+    assert.equal(urls.length, 48, `${edition.locale} sitemap URL count`);
     for (const slug of register.projectDecisions.published) {
       assert.ok(sitemap.includes(`<loc>https://zhovten.games${edition.prefix}/projects/${slug}/</loc>`));
     }
@@ -348,10 +348,10 @@ test("aligns umbrella headings and publishes a professional contest log in every
 
 test("groups project credits, completed contracts, development work, and tools with localized metadata", async () => {
   const sectionLabels = {
-    en: ["Released games · GrandMA Studios", "Completed contracts", "Games in development", "Tools"],
-    uk: ["Випущені ігри · GrandMA Studios", "Завершені контракти", "Ігри в розробці", "Інструменти"],
-    ru: ["Выпущенные игры · GrandMA Studios", "Завершённые контракты", "Игры в разработке", "Инструменты"],
-    ja: ["リリース済みゲーム · GrandMA Studios", "完了した契約業務", "開発中のゲーム", "ツール"],
+    en: ["Released games · GrandMA Studios", "Completed contracts", "Games and ongoing game-design projects", "Tools"],
+    uk: ["Випущені ігри · GrandMA Studios", "Завершені контракти", "Ігри та поточні проєкти ігрового дизайну", "Інструменти"],
+    ru: ["Выпущенные игры · GrandMA Studios", "Завершённые контракты", "Игры и текущие проекты игрового дизайна", "Инструменты"],
+    ja: ["リリース済みゲーム · GrandMA Studios", "完了した契約業務", "ゲームと進行中のゲームデザインプロジェクト", "ツール"],
   };
 
   for (const edition of editions) {
@@ -514,7 +514,7 @@ test("pins governance and applies the scoped licensing map", async () => {
 });
 
 test("matches the concise author sync records, shared languages, and founder order", async () => {
-  const samTitle = "Senior Full-Stack Web Engineer · Systems Designer · Co-Founder";
+  const samTitle = "Software Engineer · Systems Designer · AI &amp; LLM Integration · DevOps · Co-Founder";
   const oksanaTitle = "Lead Game Designer · Narrative &amp; Technical Game Design · Founder";
   const expectedSections = {
     en: ["Experience", "Project experience", "Education", "Languages", "Public team profiles"],
@@ -549,7 +549,7 @@ test("matches the concise author sync records, shared languages, and founder ord
         assert.ok(heading.endsWith("Founder"), heading);
       }
     }
-    for (const name of ["Glenbotal — Junior Full-Stack Web Engineer — WordPress", "Scuba Space", "uCoz / uKit", "Technical Help Desk Specialist", "Engineering Mentor / Co-Founder"]) {
+    for (const name of ["Glenbotal — Software Developer — WordPress &amp; WooCommerce", "Scuba Space", "uCoz / uKit", "Technical Help Desk Specialist", "Engineering Mentor / Co-Founder"]) {
       assert.ok(sam.includes(name), `${prefix} missing Sam experience ${name}`);
     }
     assert.doesNotMatch(sam, /ZIPY|Glenbotal\s+LTD/i);
@@ -557,7 +557,7 @@ test("matches the concise author sync records, shared languages, and founder ord
     for (const detail of glenbotalDetails[locale]) {
       assert.ok(sam.includes(detail), `${prefix} missing Glenbotal detail ${detail}`);
     }
-    for (const name of ["HOSTiQ", "IRONCREED Request Log", "Web Academy", "content.ua", educationNames[locale], "Kyiv School of Journalism", "DNS", "cPanel"]) {
+    for (const name of ["HOSTiQ", "IRONCREED Request Log", educationNames[locale], "Kyiv School of Journalism", "DNS", "cPanel"]) {
       assert.ok(oksana.includes(name), `${prefix} missing Oksana source fact ${name}`);
     }
     assert.ok(oksana.includes("2014–2018"));
@@ -565,12 +565,19 @@ test("matches the concise author sync records, shared languages, and founder ord
     const profile = (html) => html.split("<main")[1].split("</main>")[0];
     const h2 = (html) => [...profile(html).matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => match[1]);
     const [experience, projects, education, languages, publicProfiles] = expectedSections[locale];
-    assert.deepEqual(h2(sam), [experience, projects, languages, publicProfiles]);
-    assert.deepEqual(h2(oksana), [experience, projects, education, languages, publicProfiles]);
+    const reviewHeading = { en: "Reviews", uk: "Відгуки", ru: "Отзывы", ja: "推薦文" }[locale];
+    assert.deepEqual(h2(sam), [experience, projects, education, languages, publicProfiles, reviewHeading]);
+    assert.deepEqual(h2(oksana), [experience, projects, education, languages, publicProfiles, reviewHeading]);
+    assert.doesNotMatch(profile(sam), /Junior Full-Stack|Senior Full-Stack|Middle Full-Stack/);
+    assert.doesNotMatch(profile(oksana), /Web Academy|content\.ua/);
     const cards = (html) => [...profile(html).matchAll(/<li class="zg-project-card"[\s\S]*?<\/li>/g)].map((match) => match[0]);
     const catalog = cards(await text(`${prefix}/projects/`));
-    assert.deepEqual(cards(oksana), catalog.slice(0, 8));
-    assert.deepEqual(cards(sam), catalog.slice(6));
+    const data = JSON.parse(await readFile(new URL("../app/data/en.json", import.meta.url)));
+    const expectedCards = (slug) => catalog.filter((card) =>
+      data.authors.find((a) => a.slug === slug).projectSlugs.some((projectSlug) =>
+        card.includes(`href="${prefix}/projects/${projectSlug}/"`)));
+    assert.deepEqual(cards(oksana), expectedCards("oksana-dubinetska"));
+    assert.deepEqual(cards(sam), expectedCards("sam-starling"));
     assert.ok(profile(oksana).includes("/projects/quokka-consulting/"));
     assert.ok(!profile(sam).includes("/projects/quokka-consulting/"));
     const samBody = profile(sam).split('class="zg-profile__links"')[0];
@@ -619,5 +626,46 @@ test("publishes four complete policy editions with discovery, navigation, and li
     }
     assert.equal((await request(`${prefix}/governance/nonexistent/`)).status, 404);
     assert.equal((await request(`${prefix}/governance/licensing/extra/`)).status, 404);
+  }
+});
+
+test("recommendations use the registered source, correct authors and related project cards in all locales", async () => {
+  const register = JSON.parse(await readFile(new URL("../governance/content-publication-register.json", import.meta.url)));
+  const reviews = register.reviewDecisions.published;
+  assert.equal(reviews.length, 5);
+  for (const { locale, prefix } of editions) {
+    const index = await text(`${prefix}/reviews/`);
+    const main = (html) => html.split("<main")[1].split("</main>")[0];
+    const reviewCards = (html) => [...main(html).matchAll(/<li class="zg-project-card zg-review-card"[^>]*>[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(reviewCards(index).length, 5);
+    const sitemap = await text(`/sitemaps/${locale}.xml`, "application/xml");
+    assert.ok(sitemap.includes(`<loc>https://zhovten.games${prefix}/reviews/</loc>`));
+    const authorCards = {};
+    for (const recipient of ["sam-starling", "oksana-dubinetska"]) {
+      const authorHtml = await text(`${prefix}/authors/${recipient}/`);
+      authorCards[recipient] = reviewCards(authorHtml);
+      assert.equal(authorCards[recipient].length, recipient === "sam-starling" ? 2 : 3);
+    }
+    for (const review of reviews) {
+      const path = `${prefix}/reviews/${review.slug}/`;
+      const card = reviewCards(index).find((c) => c.includes(`href="${path}"`));
+      assert.ok(card);
+      assert.ok(card.includes(review.sourceUrl));
+      assert.ok(card.includes(review.date));
+      assert.ok(authorCards[review.recipient].includes(card));
+      const other = review.recipient === "sam-starling" ? "oksana-dubinetska" : "sam-starling";
+      assert.ok(!authorCards[other].includes(card));
+      const detail = await text(path);
+      assert.ok(detail.includes(`rel="canonical" href="https://zhovten.games${path}"`));
+      assert.ok(detail.includes(review.sourceUrl));
+      assert.ok(detail.includes(`cite="${review.sourceUrl}"`));
+      const quote = { en: "Original English text", uk: "Перекладено з англійської", ru: "Переведено с английского", ja: "英語から翻訳しています" }[locale];
+      assert.ok(detail.includes(quote));
+      assert.ok(sitemap.includes(`<loc>https://zhovten.games${path}</loc>`));
+      assert.equal([...main(detail).matchAll(/<li class="zg-project-card"/g)].length, review.relatedProjects.length);
+      for (const project of review.relatedProjects) assert.ok(main(detail).includes(`href="${prefix}/projects/${project}/"`));
+      assertClosedDocument(detail, path);
+    }
+    assert.equal((await request(`${prefix}/reviews/missing-review/`)).status, 404);
   }
 });

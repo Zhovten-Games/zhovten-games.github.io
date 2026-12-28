@@ -55,7 +55,7 @@ const sections: ResourceSection[] = [
       { label: "Zhovten Games", href: "https://github.com/Zhovten-Games" },
       { label: "InterDeadIT", note: text("public site / meta-verse entry point", "публічний сайт / точка входу до метавсесвіту", "публичный сайт / точка входа в метавселенную", "公開サイト / メタバースへの入口"), href: "https://github.com/Zhovten-Games/InterDeadIT" },
       { label: "InterDeadProto", note: text("narrative-driven interface prototype", "прототип наративного інтерфейсу", "прототип нарративного интерфейса", "物語主導型インターフェース・プロトタイプ"), href: "https://github.com/Zhovten-Games/InterDeadProto" },
-      { label: "InterDeadCore", note: text("game engine", "ігровий рушій", "игровой движок", "ゲームエンジン"), href: "https://github.com/Zhovten-Games/InterDeadCore" },
+      { label: "InterDeadCore", note: text("shared TypeScript core for web manifestations", "спільне ядро TypeScript для вебманіфестацій", "общее ядро TypeScript для веб-манифестаций", "ウェブ展開のための共有 TypeScript コア"), href: "https://github.com/Zhovten-Games/InterDeadCore" },
       { label: "InterDead Reference Library", note: text("public documentation / research / references", "публічна документація / дослідження / джерела", "публичная документация / исследования / источники", "公開文書 / 研究 / 参考資料"), href: "https://github.com/Zhovten-Games/InterDeadReferenceLibrary" },
     ],
   },

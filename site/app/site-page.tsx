@@ -10,6 +10,7 @@ import {
 } from "./components/SiteInteractions";
 import { Markdown } from "./markdown";
 import { getPolicies, policyLabels, POLICY_DATE, type Policy } from "./data/policies";
+import { getReviews, reviewLabels, type Review } from "./data/reviews";
 import { getContent, getPublishedLocales } from "./site-content";
 import type { Author, Locale, Post, Project } from "./site-types";
 
@@ -78,7 +79,7 @@ const englishLabels = {
   completedContracts: "Completed contracts",
   websiteBy: "Website developed by",
   engineeringPractice: "the engineering practice of Zhovten Games.",
-  developmentGames: "Games in development",
+  developmentGames: "Games and ongoing game-design projects",
   contributionPeriod: "Contribution period",
   technology: "Technology",
   projectReference: "Open public reference",
@@ -150,7 +151,7 @@ const labelsByLocale: Record<Locale, typeof englishLabels> = {
     completedContracts: "Завершені контракти",
     websiteBy: "Сайт розроблено",
     engineeringPractice: "інженерною практикою Zhovten Games.",
-    developmentGames: "Ігри в розробці",
+    developmentGames: "Ігри та поточні проєкти ігрового дизайну",
     contributionPeriod: "Період роботи",
     technology: "Технологія",
     projectReference: "Відкрити публічний матеріал",
@@ -219,7 +220,7 @@ const labelsByLocale: Record<Locale, typeof englishLabels> = {
     completedContracts: "Завершённые контракты",
     websiteBy: "Сайт разработан",
     engineeringPractice: "инженерной практикой Zhovten Games.",
-    developmentGames: "Игры в разработке",
+    developmentGames: "Игры и текущие проекты игрового дизайна",
     contributionPeriod: "Период работы",
     technology: "Технология",
     projectReference: "Открыть публичный материал",
@@ -288,7 +289,7 @@ const labelsByLocale: Record<Locale, typeof englishLabels> = {
     completedContracts: "完了した契約業務",
     websiteBy: "サイト制作：",
     engineeringPractice: "Zhovten Gamesのエンジニアリング部門。",
-    developmentGames: "開発中のゲーム",
+    developmentGames: "ゲームと進行中のゲームデザインプロジェクト",
     contributionPeriod: "担当期間",
     technology: "技術",
     projectReference: "公開資料を開く",
@@ -320,6 +321,7 @@ function navigationItems(locale: Locale): NavigationItem[] {
     [l.home, "/"],
     [l.blog, "/blog/"],
     [l.projects, "/projects/"],
+    [reviewLabels[locale].title, "/reviews/"],
     [l.about, "/about/"],
     [l.authors, "/authors/"],
     [l.contact, "/contact/"],
@@ -370,6 +372,7 @@ type PageDescriptor = {
   project?: Project;
   author?: Author;
   policy?: Policy;
+  review?: Review;
 };
 
 function pageDescriptor(locale: Locale, segments: string[]): PageDescriptor | null {
@@ -422,6 +425,15 @@ function pageDescriptor(locale: Locale, segments: string[]): PageDescriptor | nu
       kind: "project",
       project,
     };
+  }
+  if (section === "reviews" && !slug) {
+    return { title: reviewLabels[locale].title, description: reviewLabels[locale].intro, path: "/reviews/", kind: "reviews" };
+  }
+  if (section === "reviews" && slug) {
+    const review = getReviews(locale).find((item) => item.slug === slug);
+    if (!review) return null;
+    const recipient = content.authors.find((author) => author.slug === review.recipient)!;
+    return { title: review.reviewer + " — " + recipient.name, description: review.summary, path: "/reviews/" + slug + "/", kind: "review", review };
   }
   if (section === "authors" && !slug) {
     return {
@@ -509,6 +521,7 @@ export function buildMetadata(locale: Locale, segments: string[]): Metadata {
         ? descriptor.title
         : descriptor.title + " | Zhovten Games",
     description: descriptor.description,
+    ...(descriptor.author ? { keywords: descriptor.author.skills } : {}),
     alternates: {
       canonical,
       languages: alternateUrls(descriptor.path),
@@ -757,6 +770,38 @@ function ProjectCard({ project, locale }: { project: Project; locale: Locale }) 
   );
 }
 
+function ReviewSource({ review, locale }: { review: Review; locale: Locale }) {
+  const labels = reviewLabels[locale];
+  return <p className="zg-project-card__meta">{review.translated ? labels.translated : labels.original}{" "}
+    <a href={review.sourceUrl} target="_blank" rel="noopener noreferrer">{labels.source}</a>
+  </p>;
+}
+
+function ReviewGrid({ reviews, locale }: { reviews: Review[]; locale: Locale }) {
+  const labels = reviewLabels[locale];
+  const authors = getContent(locale).authors;
+  return (
+    <ul className="zg-project-grid zg-review-grid">
+      {reviews.map((review) => {
+        const recipient = authors.find((author) => author.slug === review.recipient)!;
+        return (
+          <li className="zg-project-card zg-review-card" data-reveal-card key={review.slug}>
+            <div className="zg-project-card__body">
+              <p className="zg-kicker">{labels[review.relationship]} · <time dateTime={review.date}>{review.date}</time></p>
+              <h3><a href={localePath(locale, "/reviews/" + review.slug + "/")}>{review.reviewer}</a></h3>
+              <p className="zg-project-card__meta">{labels.recipient}:{" "}
+                <a href={localePath(locale, "/authors/" + review.recipient + "/")}>{recipient.name}</a>
+              </p>
+              <p>{review.summary}</p>
+              <ReviewSource review={review} locale={locale} />
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function JsonLd({ value }: { value: Record<string, unknown> }) {
   return (
     <script
@@ -996,6 +1041,40 @@ export function SitePage({ locale, segments }: { locale: Locale; segments: strin
             )}
           </article>
         )}
+        {descriptor.kind === "reviews" && (
+          <section className="zg-panel zg-projects-page">
+            <h1>{reviewLabels[locale].title}</h1>
+            <p>{reviewLabels[locale].intro}</p>
+            <ReviewGrid reviews={getReviews(locale)} locale={locale} />
+          </section>
+        )}
+        {descriptor.kind === "review" && descriptor.review && (
+          <article className="zg-panel zg-project-detail zg-review-detail">
+            <p className="zg-kicker">{reviewLabels[locale][descriptor.review.relationship]} · <time dateTime={descriptor.review.date}>{descriptor.review.date}</time></p>
+            <h1>{descriptor.title}</h1>
+            <p>{reviewLabels[locale].recipient}:{" "}
+              <a href={localePath(locale, "/authors/" + descriptor.review.recipient + "/")}>
+                <AuthorNames slugs={[descriptor.review.recipient]} authors={content.authors} />
+              </a>
+            </p>
+            <p>{descriptor.review.summary}</p>
+            <blockquote cite={descriptor.review.sourceUrl} lang={locale}>
+              {descriptor.review.body.split("\n\n").map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </blockquote>
+            <ReviewSource review={descriptor.review} locale={locale} />
+            {descriptor.review.projectSlugs.length > 0 && (
+              <section className="zg-project-section">
+                <h2>{reviewLabels[locale].projects}</h2>
+                <ul className="zg-project-grid">
+                  {content.projects.filter((project) => descriptor.review!.projectSlugs.includes(project.slug)).map((project) => (
+                    <ProjectCard key={project.slug} project={project} locale={locale} />
+                  ))}
+                </ul>
+              </section>
+            )}
+            <p><a href={localePath(locale, "/reviews/")}>{reviewLabels[locale].back}</a></p>
+          </article>
+        )}
         {descriptor.kind === "authors" && (
           <section className="zg-panel">
             <h1>{content.pages.authorsTitle}</h1>
@@ -1056,7 +1135,10 @@ export function SitePage({ locale, segments }: { locale: Locale; segments: strin
                 })}
               </ul>
             </section>
-
+            <section className="zg-profile__reviews">
+              <h2>{reviewLabels[locale].title}</h2>
+              <ReviewGrid locale={locale} reviews={getReviews(locale).filter((review) => review.recipient === descriptor.author!.slug)} />
+            </section>
           </article>
         )}
         {descriptor.kind === "about" && (

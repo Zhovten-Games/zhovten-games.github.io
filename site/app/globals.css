@@ -970,3 +970,16 @@ main > * + * {
 .zg-policy-date {
   margin-block: 1.5rem;
 }
+
+/* Recommendations share the project card layout; long quotations belong to their detail pages. */
+.zg-review-detail blockquote {
+  margin: 1.5rem 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 2px solid currentColor;
+}
+.zg-review-detail blockquote p {
+  margin-block: 0 1rem;
+}
+.zg-profile__reviews {
+  margin-block-start: 2rem;
+}
