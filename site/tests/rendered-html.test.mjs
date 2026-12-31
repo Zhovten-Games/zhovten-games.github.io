@@ -251,8 +251,8 @@ test("publishes all registered items in every locale sitemap", async () => {
         assert.ok(postHtml.includes('hrefLang="x-default" href="https://zhovten.games/uk/blog/2026-from-research-to-reality/"'));
         const body = postHtml.split('data-post-content="true"')[1].split("</article>")[0];
         assert.equal([...body.matchAll(/<h2\b/g)].length, 9);
-        assert.ok(body.includes("Metal Under Tension") && body.includes("This system will live"));
-        assert.doesNotMatch(body, /Open To Control/);
+        assert.ok(body.includes("<em>Open To Control.</em>"));
+        assert.doesNotMatch(body, /Metal Under Tension|This system will live/);
         for (const target of [
           "https://interdead.fandom.com/wiki/InterDead_Wiki",
           `${prefix}/blog/psyframework-screening-prototype/`,
