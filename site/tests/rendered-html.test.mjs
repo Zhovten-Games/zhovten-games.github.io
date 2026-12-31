@@ -212,7 +212,7 @@ test("publishes all registered items in every locale sitemap", async () => {
   const register = JSON.parse(
     await readFile(new URL("../governance/content-publication-register.json", import.meta.url)),
   );
-  assert.equal(register.publications.length, 16);
+  assert.equal(register.publications.length, 17);
   assert.equal(register.exclusions.length, 1);
   assert.equal(register.projectDecisions.published.length, 13);
   assert.equal(register.projectDecisions.excluded.length, 0);
@@ -220,10 +220,10 @@ test("publishes all registered items in every locale sitemap", async () => {
 
   const index = await text("/sitemap.xml", "application/xml");
   for (const edition of editions) {
-    assert.ok(index.includes(`<loc>https://zhovten.games/sitemaps/${edition.locale}.xml</loc><lastmod>2026-12-28</lastmod>`));
+    assert.ok(index.includes(`<loc>https://zhovten.games/sitemaps/${edition.locale}.xml</loc><lastmod>2026-12-31</lastmod>`));
     const sitemap = await text(`/sitemaps/${edition.locale}.xml`, "application/xml");
     const urls = [...sitemap.matchAll(/<url>/g)];
-    assert.equal(urls.length, 48, `${edition.locale} sitemap URL count`);
+    assert.equal(urls.length, 49, `${edition.locale} sitemap URL count`);
     for (const slug of register.projectDecisions.published) {
       assert.ok(sitemap.includes(`<loc>https://zhovten.games${edition.prefix}/projects/${slug}/</loc>`));
     }
@@ -240,6 +240,35 @@ test("publishes all registered items in every locale sitemap", async () => {
       const postHtml = await text(`${prefix}/blog/${publication.slug}/`);
       assert.match(postHtml.replaceAll("<!-- -->", ""), new RegExp(`<span class="zg-meta-label">[^<]+</span> ${publication.date}</p>`));
       assert.ok(postHtml.includes(`"datePublished":"${publication.date}"`));
+      if (publication.slug === "2026-from-research-to-reality") {
+        const path = `${prefix}/blog/${publication.slug}/`;
+        const url = `https://zhovten.games${path}`;
+        assert.ok(postHtml.includes(`rel="canonical" href="${url}"`));
+        assert.ok(postHtml.includes('"dateModified":"2026-12-31"'));
+        for (const locale of editions) {
+          assert.ok(postHtml.includes(`hrefLang="${locale.locale}" href="https://zhovten.games${locale.prefix}/blog/${publication.slug}/"`));
+        }
+        assert.ok(postHtml.includes('hrefLang="x-default" href="https://zhovten.games/uk/blog/2026-from-research-to-reality/"'));
+        const body = postHtml.split('data-post-content="true"')[1].split("</article>")[0];
+        assert.equal([...body.matchAll(/<h2\b/g)].length, 9);
+        assert.ok(body.includes("Metal Under Tension") && body.includes("This system will live"));
+        assert.doesNotMatch(body, /Open To Control/);
+        for (const target of [
+          "https://interdead.fandom.com/wiki/InterDead_Wiki",
+          `${prefix}/blog/psyframework-screening-prototype/`,
+          "https://zhovten-games.github.io/PsyFramework/",
+          "https://www.linkedin.com/posts/pan-canon_preliterate-programming-activity-7536888236833579008-oEqP",
+          "https://tug.org/store/prelit/",
+          "https://github.com/Elaris-Studio",
+          "https://www.linkedin.com/company/elaris-studio-games/posts/",
+        ]) assert.ok(body.includes(`href="${target}"`), `${edition.locale}: ${target}`);
+        for (const directory of [prefix + "/", prefix + "/blog/"]) {
+          assert.ok(sitemap.includes(`<loc>https://zhovten.games${directory}</loc><lastmod>2026-12-31</lastmod>`));
+          const listing = await text(directory);
+          assert.ok(listing.includes(`href="${path}"`));
+        }
+        assertClosedDocument(postHtml, path);
+      }
       if (publication.slug === "one-year-of-zhovten-games-halloween-2026") {
         const expected = {
           en: ["One Year of Zhovten Games — Halloween 2026", "This remains a development target", "Unreal Engine (planned)"],
